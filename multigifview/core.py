@@ -22,6 +22,7 @@ class MultiGifView(QMainWindow, Ui_MainWindow):
     def __init__(self, filenames, *, max_columns, titles, step, initial_zoom=None):
         super().__init__(None)
         self.setupUi(self)
+        self._set_button_fallbacks()
 
         # extra keyboard shortcuts
         quit_shortcut = QShortcut(QKeySequence("Q"), self)
@@ -194,6 +195,25 @@ class MultiGifView(QMainWindow, Ui_MainWindow):
             - title_bar_height
         )
         self.scrollArea.setMinimumHeight(min(scrollable_height, max_height))
+
+    def _set_button_fallbacks(self):
+        """Keep controls visible on systems without a desktop icon theme."""
+        for button, standard_icon, label in (
+            (self.beginning_button, QStyle.SP_MediaSkipBackward, "First"),
+            (self.previous_button, QStyle.SP_MediaSeekBackward, "Previous"),
+            (self.play_button, QStyle.SP_MediaPlay, "Play"),
+            (self.next_button, QStyle.SP_MediaSeekForward, "Next"),
+            (self.end_button, QStyle.SP_MediaSkipForward, "Last"),
+            (self.quit_button, QStyle.SP_DialogCloseButton, "Close"),
+            # Qt has no standard zoom icons.
+            (self.zoom_out_button, None, "−"),
+            (self.zoom_in_button, None, "+"),
+            (self.zoom_reset_button, None, "100%"),
+        ):
+            if button.icon().isNull() and standard_icon is not None:
+                button.setIcon(button.style().standardIcon(standard_icon))
+            if button.icon().isNull():
+                button.setText(label)
 
     def play_action(self):
         """<html><head/><body><p><b>Play</b><br>
