@@ -50,7 +50,9 @@ Once the window is opened:
 
 * quit - q, Ctrl-q, Ctrl-w, Ctrl-x, button in bottom right or close the window
 
-Command line argumens:
+Command line arguments:
+
+``-a, --autoplay`` : start all gifs playing in sync when the window opens
 
 ``-c, --max-columns <i>`` : use at most ``<i>`` columns for display
 
@@ -71,7 +73,8 @@ MultiGifView can be used from within Python code.
 
 Any number of gifs can be passed as positional arguments. ``max_columns`` can
 be passed as a keyword argument. An argument ``titles=False`` can be passed to
-turn off titles above gifs.
+turn off titles above gifs. Pass ``autoplay=True`` to start playback immediately.
+By default the gifs stay on the first frame until you press space or click play.
 
 Contributing
 ------------

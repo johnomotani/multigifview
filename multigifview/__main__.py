@@ -8,7 +8,9 @@ import sys
 from .core import MultiGifView
 
 
-def show_gifs(*filenames, max_columns=2, titles=True, step=1, zoom=None):
+def show_gifs(
+    *filenames, max_columns=2, titles=True, step=1, zoom=None, autoplay=False
+):
     """Show gifs in a Qt window
 
     Any number of gifs can be opened. Each will be in a new column until there are
@@ -23,6 +25,8 @@ def show_gifs(*filenames, max_columns=2, titles=True, step=1, zoom=None):
         Maximum number of columns to use
     zoom : float, optional
         Set the initial zoom level of the gifs (in %)
+    autoplay : bool, default False
+        Start synchronised playback when the window opens
     """
     app = QApplication(sys.argv)
     window = MultiGifView(
@@ -30,6 +34,8 @@ def show_gifs(*filenames, max_columns=2, titles=True, step=1, zoom=None):
     )
     window.show()
     window.reset_minimum_size()
+    if autoplay:
+        window.play_action()
 
     return app.exec_()
 
@@ -55,6 +61,12 @@ def main():
     # Use argparse to add help
     parser = argparse.ArgumentParser(description=main.__doc__)
     parser.add_argument("file", nargs="+", help=".gif files to open")
+    parser.add_argument(
+        "-a",
+        "--autoplay",
+        action="store_true",
+        help="Start synchronised playback when the window opens",
+    )
     parser.add_argument(
         "-c",
         "--max-columns",
@@ -95,7 +107,8 @@ def main():
         max_columns=args.max_columns,
         titles=not args.no_titles,
         step=args.step,
-        zoom=args.zoom
+        zoom=args.zoom,
+        autoplay=args.autoplay,
     )
 
     sys.exit(exit_code)
