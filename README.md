@@ -29,6 +29,9 @@ clone the repo and see ``DEVELOPMENT.md`` for how to install.
 
     $ multigifview movie1.gif movie2.gif movie3.gif ...
 
+Run ``multigifview`` without filenames to choose one or more GIF files in a
+dialog. Cancelling the dialog exits without opening the viewer.
+
 Once the window is opened:
 
 * play/pause - space, or click play button in bottom left

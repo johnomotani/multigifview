@@ -2,7 +2,7 @@
 
 import argparse
 
-from Qt.QtWidgets import QApplication
+from Qt.QtWidgets import QApplication, QFileDialog
 import sys
 
 from .core import MultiGifView
@@ -18,13 +18,21 @@ def show_gifs(*filenames, max_columns=2, titles=True, step=1, zoom=None):
     Parameters
     ----------
     *args - list of str or pathlib.Path
-        The .gif files to open
+        The .gif files to open. If omitted, a dialog lets you select them.
     max_columns : int, default 2
         Maximum number of columns to use
     zoom : float, optional
         Set the initial zoom level of the gifs (in %)
     """
     app = QApplication(sys.argv)
+    if not filenames:
+        selected, _ = QFileDialog.getOpenFileNames(
+            None, "Open GIF files", "", "GIF files (*.gif *.GIF)"
+        )
+        if not selected:
+            return 0
+        filenames = tuple(selected)
+
     window = MultiGifView(
         filenames, max_columns=max_columns, titles=titles, step=step, initial_zoom=zoom
     )
@@ -54,7 +62,9 @@ def main():
 
     # Use argparse to add help
     parser = argparse.ArgumentParser(description=main.__doc__)
-    parser.add_argument("file", nargs="+", help=".gif files to open")
+    parser.add_argument(
+        "file", nargs="*", help=".gif files to open (omit to choose files in a dialog)"
+    )
     parser.add_argument(
         "-c",
         "--max-columns",
